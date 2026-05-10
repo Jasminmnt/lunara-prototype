@@ -383,13 +383,13 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
           <div class="phase-name">Ovulatory Phase</div>
           <div class="phase-day">Day 14 of 28</div>
         </div>
-        <div class="phase-desc">Estrogen peaks now — your barrier is strongest and sebum is lower. Usually your clearest week.</div>
-        <div class="phase-tip">This week: good time for actives. Keep sugar under 35g to extend this window.</div>
+        <div class="phase-desc">Estrogen peaks around ovulation — sebum production tends to be lower and skin barrier function stronger. Often the clearest week of the cycle.</div>
+        <div class="phase-tip">Skin is more resilient now — a reasonable time to use active ingredients like BHA or niacinamide if your skin is tolerating them.</div>
       </div>
 
       <div class="luni-card">
         <div class="luni-who">🌙 Luni · just now</div>
-        <div class="luni-text">Sugar was above 35g yesterday. Based on your pattern, your skin may dip in 2 days.</div>
+        <div class="luni-text">You logged a high-sugar day yesterday. In your tracked data, skin scores have been lower 1–2 days after higher-sugar days — worth watching.</div>
         <div class="luni-btns">
           <button class="luni-btn primary" onclick="switchScreen('chat')">Ask Luni</button>
           <button class="luni-btn" onclick="openOverlay('flareOverlay')">What to do</button>
@@ -410,7 +410,7 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
           <div class="prog-stat"><div class="prog-num">34%</div><div class="prog-label">Improvement</div></div>
           <div class="prog-stat"><div class="prog-num">18</div><div class="prog-label">Clear days</div></div>
         </div>
-        <div class="progress-note">🍬 Sugar under 30g = +1.8 skin score on those days. See full trend →</div>
+        <div class="progress-note">📊 Your skin scores tend to be higher on lower-sugar days in your logs. See full trend →</div>
       </div>
     </div>
 
@@ -706,19 +706,19 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
           <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:10px;">🌙 Patterns Luni found</div>
           <div class="insight-item">
             <div class="ins-icon">🍬</div>
-            <div><div class="ins-text">Sugar over 35g → breakout 2 days later</div><div class="ins-conf">87% of the time · 6 weeks of data</div></div>
+            <div><div class="ins-text">Higher-sugar days → lower skin score 1–2 days later in your logs</div><div class="ins-conf">Your personal pattern · 6 weeks of data · high-glycemic diet is linked to increased sebum in research</div></div>
           </div>
           <div class="insight-item">
             <div class="ins-icon">😴</div>
-            <div><div class="ins-text">Sleep under 6h → skin score drops next day</div><div class="ins-conf">Consistent across all 3 cycles</div></div>
+            <div><div class="ins-text">Shorter sleep → lower skin score the next day in your logs</div><div class="ins-conf">Your personal pattern · sleep deprivation is associated with impaired skin barrier function</div></div>
           </div>
           <div class="insight-item">
             <div class="ins-icon">🌙</div>
-            <div><div class="ins-text">Luteal phase (days 15–28) → chin/jaw flares</div><div class="ins-conf">Hormonal · predictable · 3/3 cycles</div></div>
+            <div><div class="ins-text">Luteal phase → more chin/jaw breakouts in your logs</div><div class="ins-conf">Your personal pattern · rising progesterone in the luteal phase increases sebum production</div></div>
           </div>
           <div class="insight-item">
             <div class="ins-icon">🥑</div>
-            <div><div class="ins-text">Omega-3 rich days → clearer skin 3 days later</div><div class="ins-conf">Seen in 5 of 6 weeks</div></div>
+            <div><div class="ins-text">Higher omega-3 days → better skin scores in your logs</div><div class="ins-conf">Your personal pattern · omega-3s have anti-inflammatory properties supported by research</div></div>
           </div>
         </div>
 
@@ -741,12 +741,12 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
 
         <!-- Tips -->
         <div style="margin:0 16px 20px;padding:13px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;">
-          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:10px;">💡 Tips for this week</div>
+          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:10px;">💡 Based on your logs this week</div>
           <div style="font-size:12px;color:#555;line-height:1.8;">
-            · Keep sugar under 35g — you're in your clearest phase<br>
-            · Sleep before midnight — your scores are 1.4 pts higher<br>
-            · Continue BHA every other day, not daily<br>
-            · Your clearest days are coming — don't change your routine
+            · Your skin scores are higher on lower-sugar days in your data<br>
+            · More sleep correlates with better skin scores the next day<br>
+            · Use BHA every other day — daily use can disrupt the skin barrier<br>
+            · You're in your ovulatory phase — skin tends to be more resilient now
           </div>
         </div>
       </div>
@@ -767,9 +767,9 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         <!-- Patterns card -->
         <div class="chat-patterns-card" id="chatPatterns">
           <div class="cp-title">📍 What Luni found in your data</div>
-          <div class="cp-row">🍬 Sugar >35g → breakout 2 days later <span class="cp-conf">87%</span></div>
-          <div class="cp-row">😴 Sleep &lt;6h → skin drops next day <span class="cp-conf">consistent</span></div>
-          <div class="cp-row">🌙 Luteal phase → chin/jaw flares <span class="cp-conf">3/3 cycles</span></div>
+          <div class="cp-row">🍬 Higher-sugar days → lower skin score in your logs <span class="cp-conf">your pattern</span></div>
+          <div class="cp-row">😴 Less sleep → lower skin score next day in your logs <span class="cp-conf">your pattern</span></div>
+          <div class="cp-row">🌙 Luteal phase → more chin/jaw breakouts in your logs <span class="cp-conf">3/3 cycles</span></div>
           <div class="cp-hide" onclick="document.getElementById('chatPatterns').style.display='none'">Hide ↑</div>
         </div>
 
@@ -777,7 +777,7 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
           <div class="msg-time">Yesterday</div>
           <div class="msg">
             <div class="msg-av">🌙</div>
-            <div class="msg-bubble">Hey Jasmin — your skin has been tougher for 4 days. Sleep dropped to 5h 50m Sunday, and two high-sugar days in a row — both hit skin with a 2-day delay.<br><br><strong>Tonight:</strong> early bed, skip the BHA, drink more water.</div>
+            <div class="msg-bubble">Hey Jasmin — your skin scores have been lower for 4 days. Sleep was short Sunday, and you logged higher-sugar days — both correlate with lower scores in your data.<br><br><strong>Tonight:</strong> prioritise sleep, skip the BHA (your barrier may need a rest), and hydrate well.</div>
           </div>
           <div class="msg-time">Today</div>
           <div class="msg user">
@@ -786,7 +786,7 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
           </div>
           <div class="msg">
             <div class="msg-av">🌙</div>
-            <div class="msg-bubble">In your luteal phase (days 15–28) progesterone rises and increases sebum — that's why you get chin and jaw spots. I've seen it in all 3 cycles I've tracked for you.<br><br>I'll warn you 5–7 days in advance next time so you can prep your routine.</div>
+            <div class="msg-bubble">In the luteal phase, progesterone rises and stimulates the sebaceous glands to produce more sebum — this is a well-documented mechanism behind hormonal breakouts, typically on the lower face. In your logs, I've seen this pattern in all 3 cycles tracked.<br><br>I'll give you a heads-up before the luteal phase starts so you can adjust your routine.</div>
           </div>
         </div>
         <div class="sugg-row">
@@ -1073,19 +1073,19 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 8px;">Patterns Luni found</div>
         <div class="insight-item">
           <div class="ins-icon">🍬</div>
-          <div><div class="ins-text">Sugar over 35g → breakout 2 days later</div><div class="ins-conf">87% of the time · 6 weeks of data</div></div>
+          <div><div class="ins-text">Higher-sugar days → lower skin score 1–2 days later</div><div class="ins-conf">Your logged pattern · 6 weeks of data · consistent with research on high-glycemic diet and sebum</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">😴</div>
-          <div><div class="ins-text">Sleep under 6h → skin score drops next day</div><div class="ins-conf">Consistent across all 3 cycles</div></div>
+          <div><div class="ins-text">Less sleep → lower skin score the following day</div><div class="ins-conf">Your logged pattern · consistent across all 3 cycles</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">🌙</div>
-          <div><div class="ins-text">Luteal phase (days 15–28) → chin/jaw flares</div><div class="ins-conf">Hormonal · predictable · manageable</div></div>
+          <div><div class="ins-text">Luteal phase → more chin/jaw breakouts in your logs</div><div class="ins-conf">Your logged pattern · 3/3 cycles · progesterone-driven sebum increase is well-documented</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">🥑</div>
-          <div><div class="ins-text">Omega-3 rich days → clearer skin 3 days later</div><div class="ins-conf">Seen in 5 of 6 weeks</div></div>
+          <div><div class="ins-text">Higher omega-3 days → better skin scores in your logs</div><div class="ins-conf">Your logged pattern · 5 of 6 weeks · omega-3s have anti-inflammatory properties</div></div>
         </div>
 
         <!-- Share -->
@@ -1108,19 +1108,19 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         <button class="sheet-close" onclick="closeOverlay('dermOverlay')">✕</button>
       </div>
       <div class="sheet-body">
-        <div style="font-size:13px;color:#555;margin-bottom:14px;line-height:1.5;">Luni generated these questions from your 42 days of data. Walk in prepared.</div>
+        <div style="font-size:13px;color:#555;margin-bottom:14px;line-height:1.5;">Luni generated these questions from your 42 days of logged data. Walk in prepared.</div>
         <div class="section-label" style="padding-left:0;">Questions to ask</div>
         <div class="insight-item">
           <div class="ins-icon">1.</div>
-          <div><div class="ins-text">"My breakouts are consistently on days 20–26 of my cycle — is this hormonal acne and what's the right treatment?"</div></div>
+          <div><div class="ins-text">"I've logged breakouts consistently in the luteal phase of my cycle (days 20–26). Could this be hormonal acne, and what treatment options are appropriate for me?"</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">2.</div>
-          <div><div class="ins-text">"I've tracked a clear link between sugar intake and breakouts 2 days later — does this support a dietary intervention?"</div></div>
+          <div><div class="ins-text">"My skin scores in my tracking app are lower after higher-sugar days. Is there evidence to support a lower-glycaemic diet for my skin type, and is it worth pursuing?"</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">3.</div>
-          <div><div class="ins-text">"BHA alone isn't fully clearing my chin — would you recommend adding azelaic acid or niacinamide?"</div></div>
+          <div><div class="ins-text">"I'm using BHA 3×/week and retinol on alternate nights. My chin isn't fully clearing — would azelaic acid or niacinamide be worth adding, given the evidence for hormonal acne?"</div></div>
         </div>
         <div class="sheet-action-row">
           <button class="sheet-btn primary" onclick="showToast('Copied to clipboard 📋');closeOverlay('dermOverlay')">Copy questions</button>
@@ -1149,18 +1149,18 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
           <div class="ins-icon">📅</div>
           <div><div class="ins-text">3 cycles tracked · 28-day avg length</div><div class="ins-conf">No hormonal contraception</div></div>
         </div>
-        <div class="section-label" style="padding-left:0;margin-top:8px;">AI-detected patterns</div>
+        <div class="section-label" style="padding-left:0;margin-top:8px;">Logged patterns (self-reported data)</div>
         <div class="insight-item">
           <div class="ins-icon">📍</div>
-          <div><div class="ins-text">Luteal phase flare (days 20–26)</div><div class="ins-conf">High confidence · 3/3 cycles</div></div>
+          <div><div class="ins-text">Luteal phase breakouts (days 20–26)</div><div class="ins-conf">Observed in 3/3 cycles · consistent with progesterone-driven sebum increase</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">🍬</div>
-          <div><div class="ins-text">Dietary sugar correlation (>35g)</div><div class="ins-conf">87% breakout rate 2 days post</div></div>
+          <div><div class="ins-text">Higher dietary sugar correlated with lower skin scores 1–2 days later</div><div class="ins-conf">Self-tracked pattern · 6 weeks of data · not a clinical finding</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">😴</div>
-          <div><div class="ins-text">Sleep under 6h → skin score –1.5</div><div class="ins-conf">Consistent across all tracked weeks</div></div>
+          <div><div class="ins-text">Shorter sleep correlated with lower skin scores the following day</div><div class="ins-conf">Self-tracked pattern · consistent across all logged weeks</div></div>
         </div>
         <div class="sheet-action-row">
           <button class="sheet-btn primary" onclick="showToast('PDF exported 📄')">Export PDF</button>
@@ -1179,14 +1179,14 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         <button class="sheet-close" onclick="closeOverlay('flareOverlay')">✕</button>
       </div>
       <div class="sheet-body">
-        <div style="font-size:13px;color:#555;margin-bottom:14px;line-height:1.5;">Based on your data, here's what to do now.</div>
-        <div class="section-label" style="padding-left:0;">✅ Do tonight</div>
-        <div class="insight-item"><div class="ins-icon">😴</div><div class="ins-text">Early bed — sleep before midnight</div></div>
-        <div class="insight-item"><div class="ins-icon">💧</div><div class="ins-text">Drink 2 large glasses of water</div></div>
-        <div class="insight-item"><div class="ins-icon">🧴</div><div class="ins-text">Skip the BHA tonight — gentle routine only</div></div>
-        <div class="section-label" style="padding-left:0;margin-top:8px;">🚫 Avoid this week</div>
-        <div class="insight-item"><div class="ins-icon">🍬</div><div class="ins-text">Sugar over 35g — you're already in the window</div></div>
-        <div class="insight-item"><div class="ins-icon">🥛</div><div class="ins-text">Dairy — mild link with your chin spots</div></div>
+        <div style="font-size:13px;color:#555;margin-bottom:14px;line-height:1.5;">Based on your logged data and what the research supports:</div>
+        <div class="section-label" style="padding-left:0;">✅ Prioritise tonight</div>
+        <div class="insight-item"><div class="ins-icon">😴</div><div class="ins-text">Get more sleep — sleep deprivation is associated with impaired skin barrier function and increased inflammation</div></div>
+        <div class="insight-item"><div class="ins-icon">💧</div><div class="ins-text">Stay hydrated — supports overall skin barrier function</div></div>
+        <div class="insight-item"><div class="ins-icon">🧴</div><div class="ins-text">Skip active ingredients tonight (BHA, retinol) — give your skin barrier time to recover</div></div>
+        <div class="section-label" style="padding-left:0;margin-top:8px;">📊 From your own logs</div>
+        <div class="insight-item"><div class="ins-icon">🍬</div><div class="ins-text">You tend to score lower after higher-sugar days — consider keeping intake lower this week</div></div>
+        <div class="insight-item"><div class="ins-icon">ℹ️</div><div class="ins-text">Dairy and acne: some studies suggest a link, but evidence is mixed. Track it yourself to see if it's a personal trigger</div></div>
         <div class="sheet-action-row">
           <button class="sheet-btn primary" onclick="switchScreen('chat');closeOverlay('flareOverlay')">Ask Luni more</button>
           <button class="sheet-btn" onclick="showToast('Reminders set 🔔');closeOverlay('flareOverlay')">Set reminders</button>
@@ -1285,31 +1285,31 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
           <div><div class="ins-text">Paula's Choice BHA — Keep, limit to 3×/week</div><div class="ins-conf">Don't use same day as PM Retinol — see schedule below.</div></div>
         </div>
         <div class="insight-item">
-          <div class="ins-icon">⚠️</div>
-          <div><div class="ins-text">Neutrogena Hydro Boost — Consider swapping</div><div class="ins-conf">Contains fragrance — may be contributing to sensitivity. Try CeraVe Moisturising Lotion (fragrance-free).</div></div>
+          <div class="ins-icon">✅</div>
+          <div><div class="ins-text">Neutrogena Hydro Boost — Keep</div><div class="ins-conf">Fragrance-free, non-comedogenic. Hyaluronic acid is well-supported for hydration without occluding pores.</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">✅</div>
-          <div><div class="ins-text">Altruist SPF 50 — Keep</div><div class="ins-conf">Essential. No issues.</div></div>
+          <div><div class="ins-text">Altruist SPF 50 — Keep</div><div class="ins-conf">Broad-spectrum SPF is one of the most evidence-backed steps for skin health. Use daily.</div></div>
         </div>
 
         <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 8px;">Evening</div>
         <div class="insight-item">
           <div class="ins-icon">✅</div>
-          <div><div class="ins-text">CeraVe Hydrating Cleanser — Keep</div><div class="ins-conf">Ceramide-rich, gentle. Great PM choice.</div></div>
+          <div><div class="ins-text">CeraVe Hydrating Cleanser — Keep</div><div class="ins-conf">Ceramides support the skin barrier. Fragrance-free and gentle — a good PM cleanser.</div></div>
         </div>
         <div class="insight-item">
           <div class="ins-icon">⚠️</div>
-          <div><div class="ins-text">The Ordinary Retinol 0.5% — Keep, with care</div><div class="ins-conf">Only on BHA-free nights. Never alternate without a rest day.</div></div>
+          <div><div class="ins-text">The Ordinary Retinol 0.5% — Keep, with care</div><div class="ins-conf">Retinoids are evidence-backed for acne and cell turnover, but using BHA and retinol on the same night can over-exfoliate and impair the skin barrier. Alternate nights.</div></div>
         </div>
 
         <div style="margin-top:14px;padding:12px;background:#fff7ed;border:1px solid #fb923c;border-radius:8px;">
-          <div style="font-size:12px;font-weight:800;color:#9a3412;margin-bottom:5px;">⚠️ Conflict fix — alternate schedule</div>
-          <div style="font-size:12px;color:#7c2d12;line-height:1.8;">BHA: Mon · Wed · Fri (morning)<br>Retinol: Tue · Thu · Sat (evening)<br>Sunday: skip both actives — let skin rest</div>
+          <div style="font-size:12px;font-weight:800;color:#9a3412;margin-bottom:5px;">⚠️ Conflict — alternate schedule</div>
+          <div style="font-size:12px;color:#7c2d12;line-height:1.8;">BHA: Mon · Wed · Fri (morning)<br>Retinol: Tue · Thu · Sat (evening)<br>Sunday: skip both actives — let your barrier recover</div>
         </div>
 
         <div style="margin-top:10px;padding:10px 12px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;">
-          <div style="font-size:12px;font-weight:700;color:#166534;">1 product to consider replacing: Neutrogena Hydro Boost (fragrance)</div>
+          <div style="font-size:12px;font-weight:700;color:#166534;">No products need replacing — conflict is scheduling only</div>
         </div>
 
         <div class="sheet-action-row">
@@ -1527,11 +1527,11 @@ function takePhoto() {
 
 // ── CHAT ──
 const luniReplies = [
-  "Based on your data: you're in ovulatory phase (day 14) — usually your clearest week. Sleep was 6h 40m last night, and sugar was 42g yesterday which is above your 35g threshold. Worth watching in 2 days.",
-  "Your two biggest skin levers right now are sugar and sleep. Both show up consistently across all 3 cycles I've tracked. Reducing sugar below 35g on luteal days cuts your flare risk by about half.",
-  "Your skin is improving — flares are milder month over month. April luteal flare was score 3.2, May luteal was 4.8 in the same phase. That's real progress.",
-  "For your skin type (combination-oily, hormonal acne) I'd suggest keeping BHA to alternate days and adding niacinamide AM. It directly targets sebum and inflammation — both relevant to your pattern.",
-  "I can see your chin and jaw are your main spot zones — that's classic hormonal, tied to your luteal phase. It should ease off as you move into follicular (around day 28)."
+  "Based on your logs: you're in the ovulatory phase (day 14), when estrogen is at its peak and sebum tends to be lower — research supports this is often the clearest part of the cycle. Sleep was 6h 40m last night. You logged a higher-sugar day yesterday; in your own data, skin scores have been lower on subsequent days after higher-sugar days.",
+  "In your logged data, diet and sleep show up most consistently with your skin scores. High-glycemic diets are associated with increased sebum production in the literature — though the evidence is stronger for some people than others, which is why tracking your own patterns matters.",
+  "Your skin scores are improving — logged flares are scoring higher month over month. April luteal phase averaged 3.2, May is tracking at 4.8 in the same phase window. That's a meaningful shift in your data.",
+  "For combination-oily skin with hormonal breakouts, BHA (salicylic acid) on alternate days and niacinamide in the AM are both well-supported by clinical evidence — BHA for comedones, niacinamide for sebum regulation and inflammation.",
+  "Chin and jaw breakouts are a recognised pattern with hormonal acne — the lower face has more androgen receptors and tends to flare with rising progesterone in the luteal phase. In your logs, this has been consistent across all 3 cycles tracked. It typically eases as you move into the follicular phase."
 ];
 let replyI = 0;
 
@@ -1637,11 +1637,11 @@ const TODAY_STR = '2026-05-10';
 const CYCLE_START = new Date('2026-04-27');
 
 const PHASE_INFO = {
-  period:    { label:'🌸 Period',     bg:'#fce7f3', color:'#9d174d', note:'Your skin may be drier and more sensitive right now.' },
-  predicted: { label:'🌸 Predicted',  bg:'#fce7f3', color:'#9d174d', note:'Period predicted — watch for skin sensitivity.' },
-  follicular:{ label:'🌱 Follicular', bg:'#dbeafe', color:'#1e40af', note:'Estrogen rising — skin usually improves this week.' },
-  ovulatory: { label:'✨ Ovulatory',  bg:'#d1fae5', color:'#065f46', note:'Peak estrogen — your clearest days. Good time for actives.' },
-  luteal:    { label:'🌙 Luteal',     bg:'#fdf4ff', color:'#7c3aed', note:'Progesterone rises — watch for chin/jaw breakouts.' },
+  period:    { label:'🌸 Period',     bg:'#fce7f3', color:'#9d174d', note:'Oestrogen and progesterone are low. Some people experience drier or more sensitive skin during menstruation.' },
+  predicted: { label:'🌸 Predicted',  bg:'#fce7f3', color:'#9d174d', note:'Period predicted based on your logged cycle length. Track your actual start date to improve accuracy.' },
+  follicular:{ label:'🌱 Follicular', bg:'#dbeafe', color:'#1e40af', note:'Oestrogen gradually rises after menstruation. Skin barrier function often improves during this phase.' },
+  ovulatory: { label:'✨ Ovulatory',  bg:'#d1fae5', color:'#065f46', note:'Oestrogen peaks around ovulation and sebum production tends to decrease. Often the clearest part of the cycle.' },
+  luteal:    { label:'🌙 Luteal',     bg:'#fdf4ff', color:'#7c3aed', note:'Progesterone rises after ovulation and stimulates sebum production — a well-documented mechanism behind premenstrual breakouts.' },
   none:      { label:'—',             bg:'#f0f0f0', color:'#888',    note:'' },
 };
 
@@ -1822,12 +1822,12 @@ const allProducts = [
   { name:'La Roche-Posay Effaclar', brand:'Foaming Cleanser', icon:'🧴', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients for your skin', keyIngr:'Zinc PCA, Niacinamide — reduces sebum', price:12, priceLabel:'~€12', where:['Amazon','LOOKFANTASTIC','Boots'], sample:true, category:[] },
   { name:'The Ordinary Niacinamide 10%', brand:'Serum', icon:'🧪', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Niacinamide 10%, Zinc 1% — sebum + pore control', price:6, priceLabel:'~€6', where:['Amazon','LOOKFANTASTIC','Sephora'], sample:false, category:[] },
   { name:"Paula's Choice BHA 2%", brand:'Exfoliant Toner', icon:'💧', tag:'⚠️ Use with care', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Alternate with Retinol — never same night', keyIngr:'Salicylic Acid 2% — unclogs pores', price:32, priceLabel:'~€32', where:["Paula's Choice",'Amazon','LOOKFANTASTIC'], sample:true, category:[] },
-  { name:'Cetaphil Gentle Cleanser', brand:'Hydrating Cleanser', icon:'🫧', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Gentle surfactants, no fragrance', price:9, priceLabel:'~€9', where:['Amazon','Boots','dm'], sample:false, category:[] },
+  { name:'Cetaphil Gentle Cleanser', brand:'Hydrating Cleanser', icon:'🫧', tag:'⚠️ Check formula', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Contains fragrance — may be an issue for sensitive or reactive skin', keyIngr:'Gentle surfactants, cetyl alcohol', price:9, priceLabel:'~€9', where:['Amazon','Boots','dm'], sample:false, category:[] },
   { name:'Altruist SPF 50', brand:'Sunscreen', icon:'☀️', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients — fragrance-free', keyIngr:'UV filters, lightweight, non-comedogenic', price:3, priceLabel:'~€3', where:['Amazon','Boots'], sample:false, category:[] },
   { name:"Azelaic Acid 10%", brand:"Treatment · Paula's Choice", icon:'🌿', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'Evidence-based for hormonal acne — safe to layer', keyIngr:'Azelaic Acid 10% — reduces inflammation', price:38, priceLabel:'~€38', where:["Paula's Choice",'Amazon'], sample:true, category:[] },
   { name:'CeraVe Hydrating Cleanser', brand:'Gentle Cleanser', icon:'🫧', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Ceramides, Hyaluronic Acid', price:11, priceLabel:'~€11', where:['Amazon','Boots','LOOKFANTASTIC'], sample:false, category:[] },
   { name:'The Ordinary Retinol 0.5%', brand:'Retinoid Treatment', icon:'🔬', tag:'⚠️ Use with care', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Don\'t use same night as BHA — barrier damage risk', keyIngr:'Retinol 0.5% — cell turnover', price:5, priceLabel:'~€5', where:['Amazon','LOOKFANTASTIC','Sephora'], sample:false, category:[] },
-  { name:'Neutrogena Hydro Boost', brand:'Water Gel Moisturiser', icon:'💦', tag:'⚠️ Check ingredients', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Contains fragrance — may irritate sensitive/acne-prone skin', keyIngr:'Hyaluronic Acid — hydration', price:15, priceLabel:'~€15', where:['Amazon','Boots','Superdrug'], sample:false, category:[] },
+  { name:'Neutrogena Hydro Boost', brand:'Water Gel Moisturiser', icon:'💦', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'Fragrance-free, non-comedogenic — suitable for oily and combination skin', keyIngr:'Hyaluronic Acid — binds moisture without occluding pores', price:15, priceLabel:'~€15', where:['Amazon','Boots','Superdrug'], sample:false, category:[] },
   { name:'COSRX BHA Blackhead Power Liquid', brand:'Toner · COSRX', icon:'🍀', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients — gentle BHA formula', keyIngr:'Betaine Salicylate 4%, Niacinamide', price:22, priceLabel:'~€22', where:['YesStyle','Amazon','Beauty Bay'], sample:true, category:['korean'] },
   { name:'Innisfree Green Tea Seed Serum', brand:'Serum · Innisfree', icon:'🍵', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Green Tea Extract, Hyaluronic Acid', price:28, priceLabel:'~€28', where:['YesStyle','Beauty Bay'], sample:true, category:['korean'] },
   { name:'Dr. Jart+ Cicapair Cream', brand:'Calming Moisturiser', icon:'🌱', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients — calms redness', keyIngr:'Centella Asiatica, Tiger Grass', price:35, priceLabel:'~€35', where:['Sephora','YesStyle','Amazon'], sample:true, category:['korean'] },
