@@ -390,6 +390,7 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         <button class="log-tab active" id="ltabSkin" onclick="switchLogTab('skin')">📸 Skin</button>
         <button class="log-tab" id="ltabFood" onclick="switchLogTab('food')">🥗 Food</button>
         <button class="log-tab" id="ltabLifestyle" onclick="switchLogTab('lifestyle')">💤 Life</button>
+        <button class="log-tab" id="ltabPeriod" onclick="switchLogTab('period')">🌸 Period</button>
         <button class="log-tab" id="ltabAnalysis" onclick="switchLogTab('analysis')">📊 Trends</button>
       </div>
 
@@ -548,6 +549,89 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         </div>
         <div style="padding:8px 16px 20px;">
           <button class="save-btn" onclick="showToast('Lifestyle logged ✓')">Save →</button>
+        </div>
+      </div>
+
+      <!-- ── PERIOD TAB ── -->
+      <div id="logTabPeriod" style="display:none;">
+        <div style="padding:14px 20px 8px;">
+          <div style="font-size:17px;font-weight:800;color:#111;">Period log</div>
+          <div style="font-size:12px;color:#888;margin-top:2px;">Luni uses this to predict skin changes</div>
+        </div>
+
+        <!-- Current cycle status -->
+        <div style="margin:0 16px 12px;padding:13px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:12px;font-weight:700;color:#111;">Current cycle</div>
+            <div style="font-size:11px;color:#888;">28-day avg</div>
+          </div>
+          <div style="display:flex;gap:0;">
+            <div style="flex:1;text-align:center;border-right:1px solid #eee;">
+              <div style="font-size:18px;font-weight:800;color:#111;">Day 14</div>
+              <div style="font-size:10px;color:#999;margin-top:2px;">Today</div>
+            </div>
+            <div style="flex:1;text-align:center;border-right:1px solid #eee;">
+              <div style="font-size:18px;font-weight:800;color:#111;">14</div>
+              <div style="font-size:10px;color:#999;margin-top:2px;">Days until period</div>
+            </div>
+            <div style="flex:1;text-align:center;">
+              <div style="font-size:18px;font-weight:800;color:#c084fc;">May 24</div>
+              <div style="font-size:10px;color:#999;margin-top:2px;">Next period</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log period start -->
+        <div class="section-label">Log period</div>
+        <div style="margin:0 16px 12px;padding:13px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;">
+          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:8px;">When did your period start?</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;" id="periodDateBtnsLog">
+            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">Today</button>
+            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">Yesterday</button>
+            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">2 days ago</button>
+            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">Earlier…</button>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:8px;">Flow today</div>
+          <div style="display:flex;gap:7px;margin-bottom:14px;" id="flowBtnsLog">
+            <button class="period-date-btn" onclick="selectFlowLog(this)">Light</button>
+            <button class="period-date-btn sel" onclick="selectFlowLog(this)">Medium</button>
+            <button class="period-date-btn" onclick="selectFlowLog(this)">Heavy</button>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:8px;">Symptoms today</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;" id="periodSymptoms">
+            <button class="spot-pill" onclick="toggleSpot(this)">Cramps</button>
+            <button class="spot-pill" onclick="toggleSpot(this)">Bloating</button>
+            <button class="spot-pill" onclick="toggleSpot(this)">Headache</button>
+            <button class="spot-pill" onclick="toggleSpot(this)">Fatigue</button>
+            <button class="spot-pill" onclick="toggleSpot(this)">Mood swings</button>
+            <button class="spot-pill" onclick="toggleSpot(this)">Tender skin</button>
+            <button class="spot-pill" onclick="toggleSpot(this)">None</button>
+          </div>
+          <button class="save-btn" onclick="showToast('Period logged ✓ — Luni updated your cycle')">Save →</button>
+        </div>
+
+        <!-- Cycle length setting -->
+        <div class="section-label">Cycle settings</div>
+        <div style="margin:0 16px 20px;padding:13px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;">
+            <div style="font-size:12px;font-weight:700;color:#111;">Usual cycle length</div>
+            <div class="lc-stepper">
+              <button onclick="adjustCycleLen(-1)">−</button>
+              <span id="cycleLenLog" style="min-width:55px;">28 days</span>
+              <button onclick="adjustCycleLen(1)">+</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #f0f0f0;">
+            <div style="font-size:12px;font-weight:700;color:#111;">Period duration</div>
+            <div class="lc-stepper">
+              <button onclick="adjustPeriodDur(-1)">−</button>
+              <span id="periodDurVal" style="min-width:55px;">5 days</span>
+              <button onclick="adjustPeriodDur(1)">+</button>
+            </div>
+          </div>
+          <div style="margin-top:10px;padding:8px 10px;background:#fdf4ff;border:1px solid #e9d5ff;border-radius:8px;">
+            <div style="font-size:11px;color:#7c3aed;font-weight:600;">🌙 Luni will warn you 5–7 days before your next period so you can prep your routine</div>
+          </div>
         </div>
       </div>
 
@@ -1490,22 +1574,38 @@ function closeOverlay(id) {
 
 // ── PERIOD LOG ──
 let cycleDays = 28;
+let periodDur = 5;
+
 function selectPeriodDate(el) {
   el.closest('div').querySelectorAll('.period-date-btn').forEach(b => b.classList.remove('sel'));
   el.classList.add('sel');
 }
-function adjustCycleLen(dir) {
-  cycleDays = Math.max(21, Math.min(cycleDays + dir, 45));
-  document.getElementById('cycleLen').textContent = cycleDays + ' days';
+function selectPeriodDateLog(el) {
+  document.querySelectorAll('#periodDateBtnsLog .period-date-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
 }
 function selectFlow(el) {
   el.closest('div').querySelectorAll('.period-date-btn').forEach(b => b.classList.remove('sel'));
   el.classList.add('sel');
 }
+function selectFlowLog(el) {
+  document.querySelectorAll('#flowBtnsLog .period-date-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function adjustCycleLen(dir) {
+  cycleDays = Math.max(21, Math.min(cycleDays + dir, 45));
+  const v = cycleDays + ' days';
+  ['cycleLen','cycleLenLog'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v; });
+}
+function adjustPeriodDur(dir) {
+  periodDur = Math.max(2, Math.min(periodDur + dir, 10));
+  const el = document.getElementById('periodDurVal');
+  if (el) el.textContent = periodDur + ' days';
+}
 
 // ── LOG TABS ──
 function switchLogTab(tab) {
-  ['skin','food','lifestyle','analysis'].forEach(t => {
+  ['skin','food','lifestyle','period','analysis'].forEach(t => {
     const el = document.getElementById('logTab' + t.charAt(0).toUpperCase() + t.slice(1));
     if (el) el.style.display = t === tab ? 'block' : 'none';
     const btn = document.getElementById('ltab' + t.charAt(0).toUpperCase() + t.slice(1));
