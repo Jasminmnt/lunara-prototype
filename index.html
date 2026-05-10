@@ -325,6 +325,37 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
 /* period log */
 .period-date-btn { padding:8px 14px; border:1px solid #ddd; border-radius:8px; background:#fff; font-size:12px; font-weight:600; color:#111; cursor:pointer; }
 .period-date-btn.sel { background:#111; color:#fff; border-color:#111; }
+
+/* ── PERIOD CALENDAR ── */
+.cal-header { display:flex; align-items:center; justify-content:space-between; padding:14px 20px 8px; }
+.cal-month-label { font-size:16px; font-weight:800; color:#111; text-align:center; }
+.cal-phase-label { font-size:11px; color:#888; text-align:center; margin-top:2px; }
+.cal-nav-btn { width:32px; height:32px; border:1px solid #e0e0e0; border-radius:50%; background:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#555; padding:0; }
+.cal-legend { display:flex; gap:10px; padding:0 16px 10px; flex-wrap:wrap; }
+.cal-legend-item { display:flex; align-items:center; gap:4px; font-size:10px; font-weight:600; color:#666; }
+.cal-legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.cal-grid-wrap { padding:0 12px 4px; }
+.cal-dow-row { display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:2px; }
+.cal-dow-cell { text-align:center; font-size:10px; font-weight:700; color:#bbb; padding:4px 0; }
+.cal-days-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+.cal-day-cell { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:12px; font-weight:600; color:#444; cursor:pointer; position:relative; transition:transform .1s; }
+.cal-day-cell:active { transform:scale(.88); }
+.cal-day-cell.empty { cursor:default; }
+.cal-day-cell.period { background:#fda4af; color:#881337; font-weight:800; }
+.cal-day-cell.predicted { background:#fce7f3; color:#be185d; border:1.5px dashed #f9a8d4; box-sizing:border-box; }
+.cal-day-cell.follicular { background:#dbeafe; color:#1e40af; }
+.cal-day-cell.ovulatory { background:#d1fae5; color:#065f46; }
+.cal-day-cell.luteal { background:#fdf4ff; color:#7c3aed; }
+.cal-day-cell.today { background:#111 !important; color:#fff !important; font-weight:800; }
+.cal-day-cell.today::after { content:''; position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:3px; height:3px; background:rgba(255,255,255,.5); border-radius:50%; }
+.cal-day-cell.selected { outline:2.5px solid #111; outline-offset:1px; }
+.cal-day-cell.today.selected { outline-color:#555; }
+.cal-day-detail { margin:10px 16px 0; padding:13px 14px; background:#fff; border:1px solid #e0e0e0; border-radius:10px; animation:fadeUp .2s ease; }
+.cal-phase-badge { font-size:11px; font-weight:700; padding:3px 9px; border-radius:20px; display:inline-block; }
+.cal-flow-row { display:flex; gap:5px; flex-wrap:wrap; }
+.cal-flow-btn { padding:6px 11px; border:1px solid #ddd; border-radius:20px; background:#fff; font-size:11px; font-weight:600; color:#555; cursor:pointer; }
+.cal-flow-btn.sel { background:#fda4af; color:#881337; border-color:#fda4af; }
+.cal-flow-btn.none-sel { background:#111; color:#fff; border-color:#111; }
 </style>
 </head>
 <body>
@@ -554,85 +585,101 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
 
       <!-- ── PERIOD TAB ── -->
       <div id="logTabPeriod" style="display:none;">
-        <div style="padding:14px 20px 8px;">
-          <div style="font-size:17px;font-weight:800;color:#111;">Period log</div>
-          <div style="font-size:12px;color:#888;margin-top:2px;">Luni uses this to predict skin changes</div>
+
+        <!-- Cycle stats bar -->
+        <div style="display:flex;gap:0;margin:12px 16px 0;background:#fff;border:1px solid #e0e0e0;border-radius:10px;overflow:hidden;">
+          <div style="flex:1;text-align:center;padding:10px 4px;border-right:1px solid #eee;">
+            <div style="font-size:17px;font-weight:800;color:#111;" id="calCycleDay">Day 14</div>
+            <div style="font-size:9px;color:#999;font-weight:600;margin-top:1px;">Today</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:10px 4px;border-right:1px solid #eee;">
+            <div style="font-size:17px;font-weight:800;color:#c084fc;">15</div>
+            <div style="font-size:9px;color:#999;font-weight:600;margin-top:1px;">Days to period</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:10px 4px;">
+            <div style="font-size:15px;font-weight:800;color:#c084fc;">May 25</div>
+            <div style="font-size:9px;color:#999;font-weight:600;margin-top:1px;">Next period</div>
+          </div>
         </div>
 
-        <!-- Current cycle status -->
-        <div style="margin:0 16px 12px;padding:13px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;">
+        <!-- Calendar -->
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="calNav(-1)">‹</button>
+          <div>
+            <div class="cal-month-label" id="calMonthLabel">May 2026</div>
+            <div class="cal-phase-label" id="calPhaseLabel">Ovulatory phase · tap a day to log</div>
+          </div>
+          <button class="cal-nav-btn" onclick="calNav(1)">›</button>
+        </div>
+
+        <!-- Legend -->
+        <div class="cal-legend">
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#fda4af;"></div>Period</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#fce7f3;border:1px dashed #f9a8d4;"></div>Predicted</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#dbeafe;"></div>Follicular</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#d1fae5;"></div>Ovulatory</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#fdf4ff;"></div>Luteal</div>
+        </div>
+
+        <!-- Grid (JS rendered) -->
+        <div class="cal-grid-wrap">
+          <div class="cal-dow-row">
+            <div class="cal-dow-cell">M</div><div class="cal-dow-cell">T</div><div class="cal-dow-cell">W</div>
+            <div class="cal-dow-cell">T</div><div class="cal-dow-cell">F</div><div class="cal-dow-cell">S</div><div class="cal-dow-cell">S</div>
+          </div>
+          <div class="cal-days-grid" id="calDaysGrid"></div>
+        </div>
+
+        <!-- Day detail (shown on tap) -->
+        <div class="cal-day-detail" id="calDayDetail" style="display:none;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div style="font-size:12px;font-weight:700;color:#111;">Current cycle</div>
-            <div style="font-size:11px;color:#888;">28-day avg</div>
+            <div style="font-size:14px;font-weight:800;color:#111;" id="calDetailDate">May 10</div>
+            <span class="cal-phase-badge" id="calDetailBadge">Ovulatory</span>
           </div>
-          <div style="display:flex;gap:0;">
-            <div style="flex:1;text-align:center;border-right:1px solid #eee;">
-              <div style="font-size:18px;font-weight:800;color:#111;">Day 14</div>
-              <div style="font-size:10px;color:#999;margin-top:2px;">Today</div>
-            </div>
-            <div style="flex:1;text-align:center;border-right:1px solid #eee;">
-              <div style="font-size:18px;font-weight:800;color:#111;">14</div>
-              <div style="font-size:10px;color:#999;margin-top:2px;">Days until period</div>
-            </div>
-            <div style="flex:1;text-align:center;">
-              <div style="font-size:18px;font-weight:800;color:#c084fc;">May 24</div>
-              <div style="font-size:10px;color:#999;margin-top:2px;">Next period</div>
-            </div>
+          <div style="font-size:11px;font-weight:700;color:#555;margin-bottom:6px;">Flow</div>
+          <div class="cal-flow-row" id="calFlowBtns" style="margin-bottom:12px;">
+            <button class="cal-flow-btn none-sel" onclick="pickFlow(this,'none')">None</button>
+            <button class="cal-flow-btn" onclick="pickFlow(this,'spotting')">Spotting</button>
+            <button class="cal-flow-btn" onclick="pickFlow(this,'light')">Light</button>
+            <button class="cal-flow-btn" onclick="pickFlow(this,'medium')">Medium</button>
+            <button class="cal-flow-btn" onclick="pickFlow(this,'heavy')">Heavy</button>
           </div>
-        </div>
-
-        <!-- Log period start -->
-        <div class="section-label">Log period</div>
-        <div style="margin:0 16px 12px;padding:13px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;">
-          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:8px;">When did your period start?</div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;" id="periodDateBtnsLog">
-            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">Today</button>
-            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">Yesterday</button>
-            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">2 days ago</button>
-            <button class="period-date-btn" onclick="selectPeriodDateLog(this)">Earlier…</button>
-          </div>
-          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:8px;">Flow today</div>
-          <div style="display:flex;gap:7px;margin-bottom:14px;" id="flowBtnsLog">
-            <button class="period-date-btn" onclick="selectFlowLog(this)">Light</button>
-            <button class="period-date-btn sel" onclick="selectFlowLog(this)">Medium</button>
-            <button class="period-date-btn" onclick="selectFlowLog(this)">Heavy</button>
-          </div>
-          <div style="font-size:12px;font-weight:700;color:#111;margin-bottom:8px;">Symptoms today</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;" id="periodSymptoms">
+          <div style="font-size:11px;font-weight:700;color:#555;margin-bottom:6px;">Symptoms</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;" id="calSymptoms">
             <button class="spot-pill" onclick="toggleSpot(this)">Cramps</button>
             <button class="spot-pill" onclick="toggleSpot(this)">Bloating</button>
             <button class="spot-pill" onclick="toggleSpot(this)">Headache</button>
             <button class="spot-pill" onclick="toggleSpot(this)">Fatigue</button>
             <button class="spot-pill" onclick="toggleSpot(this)">Mood swings</button>
             <button class="spot-pill" onclick="toggleSpot(this)">Tender skin</button>
-            <button class="spot-pill" onclick="toggleSpot(this)">None</button>
           </div>
-          <button class="save-btn" onclick="showToast('Period logged ✓ — Luni updated your cycle')">Save →</button>
+          <div style="display:flex;gap:8px;">
+            <button class="save-btn" style="flex:1;" onclick="saveCalDay()">Save →</button>
+            <button style="padding:14px 12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:13px;cursor:pointer;" onclick="document.getElementById('calDayDetail').style.display='none'">✕</button>
+          </div>
         </div>
 
-        <!-- Cycle length setting -->
-        <div class="section-label">Cycle settings</div>
-        <div style="margin:0 16px 20px;padding:13px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;">
-            <div style="font-size:12px;font-weight:700;color:#111;">Usual cycle length</div>
-            <div class="lc-stepper">
-              <button onclick="adjustCycleLen(-1)">−</button>
-              <span id="cycleLenLog" style="min-width:55px;">28 days</span>
-              <button onclick="adjustCycleLen(1)">+</button>
+        <!-- Cycle settings -->
+        <div style="display:flex;gap:8px;padding:12px 16px 6px;">
+          <div style="flex:1;padding:10px 8px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;text-align:center;">
+            <div class="lc-stepper" style="justify-content:center;gap:6px;">
+              <button onclick="adjustCycleLen(-1)" style="width:24px;height:24px;">−</button>
+              <div><div id="cycleLenLog" style="font-size:15px;font-weight:800;color:#111;">28</div><div style="font-size:9px;color:#999;margin-top:1px;">day cycle</div></div>
+              <button onclick="adjustCycleLen(1)" style="width:24px;height:24px;">+</button>
             </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #f0f0f0;">
-            <div style="font-size:12px;font-weight:700;color:#111;">Period duration</div>
-            <div class="lc-stepper">
-              <button onclick="adjustPeriodDur(-1)">−</button>
-              <span id="periodDurVal" style="min-width:55px;">5 days</span>
-              <button onclick="adjustPeriodDur(1)">+</button>
+          <div style="flex:1;padding:10px 8px;background:#fff;border:1px solid #e0e0e0;border-radius:10px;text-align:center;">
+            <div class="lc-stepper" style="justify-content:center;gap:6px;">
+              <button onclick="adjustPeriodDur(-1)" style="width:24px;height:24px;">−</button>
+              <div><div id="periodDurVal" style="font-size:15px;font-weight:800;color:#111;">5</div><div style="font-size:9px;color:#999;margin-top:1px;">day period</div></div>
+              <button onclick="adjustPeriodDur(1)" style="width:24px;height:24px;">+</button>
             </div>
-          </div>
-          <div style="margin-top:10px;padding:8px 10px;background:#fdf4ff;border:1px solid #e9d5ff;border-radius:8px;">
-            <div style="font-size:11px;color:#7c3aed;font-weight:600;">🌙 Luni will warn you 5–7 days before your next period so you can prep your routine</div>
           </div>
         </div>
+        <div style="margin:0 16px 20px;padding:9px 12px;background:#fdf4ff;border:1px solid #e9d5ff;border-radius:8px;">
+          <div style="font-size:11px;color:#7c3aed;font-weight:600;">🌙 Luni warns you 5–7 days before your next period to prep your routine</div>
+        </div>
+
       </div>
 
       <!-- ── ANALYSIS TAB ── -->
@@ -1572,35 +1619,148 @@ function closeOverlay(id) {
   document.getElementById(id).classList.remove('open');
 }
 
-// ── PERIOD LOG ──
-let cycleDays = 28;
-let periodDur = 5;
+// ── PERIOD CALENDAR ──
+let calYear = 2026, calMonth = 4; // May = index 4
+let cycleDays = 28, periodDur = 5;
+let selectedCalDate = null;
 
+// Hardcoded cycle data (prototype)
+// Last period: Apr 27–May 1. Cycle start Apr 27 → today May 10 = day 14
+const PERIOD_DAYS = new Set([
+  '2026-03-30','2026-03-31','2026-04-01','2026-04-02','2026-04-03', // prev cycle
+  '2026-04-27','2026-04-28','2026-04-29','2026-04-30','2026-05-01', // current cycle
+]);
+const PREDICTED_DAYS = new Set([
+  '2026-05-25','2026-05-26','2026-05-27','2026-05-28','2026-05-29',
+]);
+const TODAY_STR = '2026-05-10';
+const CYCLE_START = new Date('2026-04-27');
+
+const PHASE_INFO = {
+  period:    { label:'🌸 Period',     bg:'#fce7f3', color:'#9d174d', note:'Your skin may be drier and more sensitive right now.' },
+  predicted: { label:'🌸 Predicted',  bg:'#fce7f3', color:'#9d174d', note:'Period predicted — watch for skin sensitivity.' },
+  follicular:{ label:'🌱 Follicular', bg:'#dbeafe', color:'#1e40af', note:'Estrogen rising — skin usually improves this week.' },
+  ovulatory: { label:'✨ Ovulatory',  bg:'#d1fae5', color:'#065f46', note:'Peak estrogen — your clearest days. Good time for actives.' },
+  luteal:    { label:'🌙 Luteal',     bg:'#fdf4ff', color:'#7c3aed', note:'Progesterone rises — watch for chin/jaw breakouts.' },
+  none:      { label:'—',             bg:'#f0f0f0', color:'#888',    note:'' },
+};
+
+function getDayPhase(dateStr) {
+  if (PERIOD_DAYS.has(dateStr)) return 'period';
+  if (PREDICTED_DAYS.has(dateStr)) return 'predicted';
+  const date = new Date(dateStr);
+  const diff = Math.round((date - CYCLE_START) / 86400000) + 1; // cycle day 1-indexed
+  if (diff < 1 || diff > cycleDays) return 'none';
+  if (diff <= 5) return 'period';
+  if (diff <= 13) return 'follicular';
+  if (diff <= 17) return 'ovulatory';
+  return 'luteal';
+}
+
+function renderCalendar() {
+  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonthLabel').textContent = MONTH_NAMES[calMonth] + ' ' + calYear;
+
+  const firstDow = new Date(calYear, calMonth, 1).getDay(); // 0=Sun
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const offset = firstDow === 0 ? 6 : firstDow - 1; // Mon-start
+
+  let html = '';
+  for (let i = 0; i < offset; i++) html += '<div class="cal-day-cell empty"></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${calYear}-${String(calMonth + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const phase = getDayPhase(ds);
+    let cls = 'cal-day-cell';
+    if (phase !== 'none') cls += ' ' + phase;
+    if (ds === TODAY_STR) cls += ' today';
+    if (ds === selectedCalDate) cls += ' selected';
+    html += `<div class="${cls}" onclick="tapCalDay('${ds}',${d})">${d}</div>`;
+  }
+  document.getElementById('calDaysGrid').innerHTML = html;
+
+  // Update phase label in header
+  const todayPhase = getDayPhase(TODAY_STR);
+  const pInfo = PHASE_INFO[todayPhase] || PHASE_INFO.none;
+  document.getElementById('calPhaseLabel').textContent = pInfo.label.replace(/^[^ ]+ /,'') + ' · tap a day to log';
+}
+
+function calNav(dir) {
+  calMonth += dir;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+
+function tapCalDay(dateStr, day) {
+  selectedCalDate = dateStr;
+  renderCalendar();
+
+  const phase = getDayPhase(dateStr);
+  const info = PHASE_INFO[phase] || PHASE_INFO.none;
+  const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const [y,m,d] = dateStr.split('-').map(Number);
+  document.getElementById('calDetailDate').textContent = SHORT_MONTHS[m-1] + ' ' + d;
+
+  const badge = document.getElementById('calDetailBadge');
+  badge.textContent = info.label;
+  badge.style.background = info.bg;
+  badge.style.color = info.color;
+
+  // Reset flow to none for non-period days, medium for period days
+  document.querySelectorAll('#calFlowBtns .cal-flow-btn').forEach(b => {
+    b.classList.remove('sel','none-sel');
+  });
+  const defaultFlow = (phase === 'period' || phase === 'predicted') ? 'medium' : 'none';
+  const defaultBtn = document.querySelector(`#calFlowBtns [onclick*="'${defaultFlow}'"]`);
+  if (defaultBtn) defaultBtn.classList.add(defaultFlow === 'none' ? 'none-sel' : 'sel');
+
+  // Reset symptoms
+  document.querySelectorAll('#calSymptoms .spot-pill').forEach(b => b.classList.remove('sel'));
+
+  const detail = document.getElementById('calDayDetail');
+  detail.style.display = 'block';
+  setTimeout(() => detail.scrollIntoView({ behavior:'smooth', block:'nearest' }), 60);
+}
+
+function pickFlow(el, flow) {
+  document.querySelectorAll('#calFlowBtns .cal-flow-btn').forEach(b => b.classList.remove('sel','none-sel'));
+  el.classList.add(flow === 'none' ? 'none-sel' : 'sel');
+}
+
+function saveCalDay() {
+  const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if (selectedCalDate) {
+    const [y,m,d] = selectedCalDate.split('-').map(Number);
+    showToast(SHORT_MONTHS[m-1] + ' ' + d + ' logged ✓');
+    PERIOD_DAYS.add(selectedCalDate);
+    document.getElementById('calDayDetail').style.display = 'none';
+    renderCalendar();
+  }
+}
+
+function adjustCycleLen(dir) {
+  cycleDays = Math.max(21, Math.min(cycleDays + dir, 45));
+  const el = document.getElementById('cycleLenLog');
+  if (el) el.textContent = cycleDays;
+  const el2 = document.getElementById('cycleLen');
+  if (el2) el2.textContent = cycleDays + ' days';
+  renderCalendar();
+}
+function adjustPeriodDur(dir) {
+  periodDur = Math.max(2, Math.min(periodDur + dir, 10));
+  const el = document.getElementById('periodDurVal');
+  if (el) el.textContent = periodDur;
+}
+
+// period log overlay helpers (kept for overlay)
 function selectPeriodDate(el) {
   el.closest('div').querySelectorAll('.period-date-btn').forEach(b => b.classList.remove('sel'));
-  el.classList.add('sel');
-}
-function selectPeriodDateLog(el) {
-  document.querySelectorAll('#periodDateBtnsLog .period-date-btn').forEach(b => b.classList.remove('sel'));
   el.classList.add('sel');
 }
 function selectFlow(el) {
   el.closest('div').querySelectorAll('.period-date-btn').forEach(b => b.classList.remove('sel'));
   el.classList.add('sel');
-}
-function selectFlowLog(el) {
-  document.querySelectorAll('#flowBtnsLog .period-date-btn').forEach(b => b.classList.remove('sel'));
-  el.classList.add('sel');
-}
-function adjustCycleLen(dir) {
-  cycleDays = Math.max(21, Math.min(cycleDays + dir, 45));
-  const v = cycleDays + ' days';
-  ['cycleLen','cycleLenLog'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = v; });
-}
-function adjustPeriodDur(dir) {
-  periodDur = Math.max(2, Math.min(periodDur + dir, 10));
-  const el = document.getElementById('periodDurVal');
-  if (el) el.textContent = periodDur + ' days';
 }
 
 // ── LOG TABS ──
@@ -1611,6 +1771,7 @@ function switchLogTab(tab) {
     const btn = document.getElementById('ltab' + t.charAt(0).toUpperCase() + t.slice(1));
     if (btn) btn.classList.toggle('active', t === tab);
   });
+  if (tab === 'period') renderCalendar();
 }
 
 // ── LIFESTYLE ──
