@@ -220,9 +220,9 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
 @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 
 /* ── LOG TABS ── */
-.log-tabs { display:flex; gap:0; border-bottom:1px solid #e0e0e0; background:#fff; flex-shrink:0; }
-.log-tab { flex:1; padding:10px 4px; border:none; background:none; font-size:11px; font-weight:700; color:#999; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
-.log-tab.active { color:#111; border-bottom-color:#111; }
+.log-tabs { display:flex; gap:6px; padding:10px 14px 10px; background:#fff; border-bottom:1px solid #eee; flex-shrink:0; }
+.log-tab { flex:1; padding:9px 4px; border:1.5px solid #ddd; background:#f5f5f5; border-radius:8px; font-size:11px; font-weight:700; color:#777; cursor:pointer; transition:all .15s; text-align:center; }
+.log-tab.active { color:#fff; background:#111; border-color:#111; }
 
 /* ── LIFESTYLE LOG ── */
 .lifestyle-card { background:#fff; border:1px solid #e0e0e0; border-radius:10px; margin:0 16px 12px; padding:4px 14px; }
@@ -299,6 +299,32 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
 .spt-img { font-size:20px; }
 .spt-date { font-size:9px; color:#888; font-weight:600; margin-top:2px; }
 .spt-score { font-size:10px; font-weight:800; margin-top:2px; }
+
+/* ── PRODUCT SEARCH FILTERS ── */
+.filter-row { display:flex; gap:6px; overflow-x:auto; padding-bottom:10px; }
+.filter-row::-webkit-scrollbar { display:none; }
+.filter-chip { padding:6px 12px; border:1px solid #e0e0e0; border-radius:20px; font-size:11px; font-weight:700; color:#666; cursor:pointer; background:#fff; white-space:nowrap; flex-shrink:0; }
+.filter-chip.active { background:#111; color:#fff; border-color:#111; }
+/* ingredient flags */
+.ingr-bad { font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; background:#fee2e2; color:#991b1b; display:inline-block; }
+.ingr-ok { font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; background:#d1fae5; color:#065f46; display:inline-block; }
+/* conflict banner */
+.conflict-banner { margin:8px 16px 4px; padding:12px 14px; background:#fff7ed; border:1.5px solid #fb923c; border-radius:10px; cursor:pointer; }
+.conflict-title { font-size:12px; font-weight:800; color:#9a3412; margin-bottom:4px; }
+.conflict-item { font-size:11px; color:#7c2d12; line-height:1.6; }
+/* where to buy */
+.buy-row { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+.buy-btn { padding:5px 10px; border:1px solid #ddd; border-radius:20px; font-size:10px; font-weight:700; color:#111; cursor:pointer; background:#fff; }
+.sample-pill { padding:5px 10px; border:1px solid #86efac; border-radius:20px; font-size:10px; font-weight:700; color:#166534; cursor:pointer; background:#f0fdf4; }
+/* expandable product item */
+.prod-item { margin-bottom:6px; }
+.prod-result.expandable { border-radius:10px; cursor:pointer; }
+.prod-result.expandable.open { border-radius:10px 10px 0 0; }
+.prod-detail { background:#f9f9f9; border:1px solid #efefef; border-top:none; border-radius:0 0 10px 10px; padding:10px 14px 14px; display:none; }
+.prod-detail.open { display:block; }
+/* period log */
+.period-date-btn { padding:8px 14px; border:1px solid #ddd; border-radius:8px; background:#fff; font-size:12px; font-weight:600; color:#111; cursor:pointer; }
+.period-date-btn.sel { background:#111; color:#fff; border-color:#111; }
 </style>
 </head>
 <body>
@@ -361,10 +387,10 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
     <div class="screen" id="screen-log">
 
       <div class="log-tabs">
-        <button class="log-tab active" id="ltabSkin" onclick="switchLogTab('skin')">Skin</button>
-        <button class="log-tab" id="ltabFood" onclick="switchLogTab('food')">Food</button>
-        <button class="log-tab" id="ltabLifestyle" onclick="switchLogTab('lifestyle')">Lifestyle</button>
-        <button class="log-tab" id="ltabAnalysis" onclick="switchLogTab('analysis')">Analysis</button>
+        <button class="log-tab active" id="ltabSkin" onclick="switchLogTab('skin')">📸 Skin</button>
+        <button class="log-tab" id="ltabFood" onclick="switchLogTab('food')">🥗 Food</button>
+        <button class="log-tab" id="ltabLifestyle" onclick="switchLogTab('lifestyle')">💤 Life</button>
+        <button class="log-tab" id="ltabAnalysis" onclick="switchLogTab('analysis')">📊 Trends</button>
       </div>
 
       <!-- ── SKIN TAB: take photo + quick spot note ── -->
@@ -668,6 +694,13 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         </div>
       </div>
 
+      <!-- Ingredient conflict alert -->
+      <div class="conflict-banner" onclick="openOverlay('routineCheckOverlay')">
+        <div class="conflict-title">⚠️ 1 ingredient conflict detected</div>
+        <div class="conflict-item">BHA (AM step 2) + Retinol (PM step 2) — never use both on the same day</div>
+        <div class="conflict-item" style="margin-top:3px;font-weight:700;">Tap for Luni's full routine review →</div>
+      </div>
+
       <div class="ampm-toggle">
         <button class="ampm-btn active" id="amBtn" onclick="switchAMPM('am')">☀️ Morning</button>
         <button class="ampm-btn" id="pmBtn" onclick="switchAMPM('pm')">🌙 Evening</button>
@@ -749,12 +782,34 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
       </div>
 
       <div class="p-section">
-        <div class="p-section-title">Connected apps</div>
-        <div class="p-row" onclick="showToast('Flo · Cycle data syncing')">
+        <div class="p-section-title">Period tracking</div>
+        <div class="p-row" onclick="openOverlay('periodLogOverlay')">
           <div class="p-row-icon">🌸</div>
-          <div class="p-row-label">Flo</div>
-          <div class="badge-on badge-connected">Connected</div>
+          <div class="p-row-label">Log period manually</div>
+          <div class="p-row-arrow">›</div>
         </div>
+        <div style="padding:6px 0 4px;">
+          <div style="font-size:10px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:.5px;padding:2px 0 6px;">Sync with period apps · v2 · Coming soon</div>
+          <div class="p-row" onclick="showToast('Flo sync coming in v2')">
+            <div class="p-row-icon" style="opacity:.45;">🌸</div>
+            <div class="p-row-label" style="color:#bbb;">Flo</div>
+            <div class="coming-soon-badge">v2</div>
+          </div>
+          <div class="p-row" onclick="showToast('Clue sync coming in v2')">
+            <div class="p-row-icon" style="opacity:.45;">🔵</div>
+            <div class="p-row-label" style="color:#bbb;">Clue</div>
+            <div class="coming-soon-badge">v2</div>
+          </div>
+          <div class="p-row" onclick="showToast('Natural Cycles sync coming in v2')">
+            <div class="p-row-icon" style="opacity:.45;">🟢</div>
+            <div class="p-row-label" style="color:#bbb;">Natural Cycles</div>
+            <div class="coming-soon-badge">v2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <div class="p-section-title">Connected apps</div>
         <div class="p-row" onclick="showToast('Apple Health · Sleep, steps, HRV')">
           <div class="p-row-icon">❤️</div>
           <div class="p-row-label">Apple Health</div>
@@ -763,11 +818,6 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
         <div class="p-row" onclick="showToast('MyFitnessPal integration coming soon')">
           <div class="p-row-icon">🍎</div>
           <div class="p-row-label">MyFitnessPal</div>
-          <div class="coming-soon-badge">Coming soon</div>
-        </div>
-        <div class="p-row" onclick="showToast('Clue integration coming soon')">
-          <div class="p-row-icon">🔵</div>
-          <div class="p-row-label">Clue</div>
           <div class="coming-soon-badge">Coming soon</div>
         </div>
         <div class="p-row" onclick="showToast('Cronometer integration coming soon')">
@@ -1016,7 +1066,7 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
 
   <!-- PRODUCT SEARCH OVERLAY -->
   <div class="overlay" id="productSearchOverlay">
-    <div class="sheet" style="max-height:88%;">
+    <div class="sheet" style="max-height:92%;">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div class="sheet-title">Add product</div>
@@ -1024,38 +1074,15 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
       </div>
       <div style="padding:0 16px 8px;">
         <input class="prod-search-input" id="prodSearchInput" placeholder="Search product name or brand…" oninput="filterProducts(this.value)">
-        <div id="prodResults">
-          <div class="prod-result" onclick="addProduct('La Roche-Posay Effaclar','Foaming Cleanser','🧴','Great for acne-prone skin','ok')">
-            <div class="prod-result-icon">🧴</div>
-            <div class="prod-result-info"><div class="prod-result-name">La Roche-Posay Effaclar</div><div class="prod-result-brand">Foaming Cleanser</div></div>
-            <span class="prod-result-tag tag-ok">✅ Match</span>
-          </div>
-          <div class="prod-result" onclick="addProduct('The Ordinary Niacinamide 10%','Serum','🧪','Targets sebum and inflammation','ok')">
-            <div class="prod-result-icon">🧪</div>
-            <div class="prod-result-info"><div class="prod-result-name">The Ordinary Niacinamide 10%</div><div class="prod-result-brand">Serum</div></div>
-            <span class="prod-result-tag tag-ok">✅ Match</span>
-          </div>
-          <div class="prod-result" onclick="addProduct('Paula\'s Choice BHA 2%','Exfoliant Toner','💧','Use every other day max','warn')">
-            <div class="prod-result-icon">💧</div>
-            <div class="prod-result-info"><div class="prod-result-name">Paula's Choice BHA 2%</div><div class="prod-result-brand">Exfoliant Toner</div></div>
-            <span class="prod-result-tag tag-warn">⚠️ Use with care</span>
-          </div>
-          <div class="prod-result" onclick="addProduct('Cetaphil Gentle Cleanser','Hydrating Cleanser','🫧','Good gentle option','ok')">
-            <div class="prod-result-icon">🫧</div>
-            <div class="prod-result-info"><div class="prod-result-name">Cetaphil Gentle Cleanser</div><div class="prod-result-brand">Hydrating Cleanser</div></div>
-            <span class="prod-result-tag tag-ok">✅ Match</span>
-          </div>
-          <div class="prod-result" onclick="addProduct('Altruist SPF 50','Sunscreen','☀️','Essential — wear daily','ok')">
-            <div class="prod-result-icon">☀️</div>
-            <div class="prod-result-info"><div class="prod-result-name">Altruist SPF 50</div><div class="prod-result-brand">Sunscreen</div></div>
-            <span class="prod-result-tag tag-ok">✅ Match</span>
-          </div>
-          <div class="prod-result" onclick="addProduct('Azelaic Acid 10%','Treatment','🌿','Evidence-based for hormonal acne','ok')">
-            <div class="prod-result-icon">🌿</div>
-            <div class="prod-result-info"><div class="prod-result-name">Azelaic Acid 10%</div><div class="prod-result-brand">Treatment · Paula's Choice</div></div>
-            <span class="prod-result-tag tag-ok">✅ Match</span>
-          </div>
+        <div class="filter-row">
+          <button class="filter-chip active" id="filterAll" onclick="toggleFilter(this,'all')">All</button>
+          <button class="filter-chip" onclick="toggleFilter(this,'under15')">Under €15</button>
+          <button class="filter-chip" onclick="toggleFilter(this,'under35')">Under €35</button>
+          <button class="filter-chip" onclick="toggleFilter(this,'korean')">🇰🇷 Korean</button>
+          <button class="filter-chip" onclick="toggleFilter(this,'organic')">🌿 Organic</button>
+          <button class="filter-chip" onclick="toggleFilter(this,'sample')">🧪 Sample available</button>
         </div>
+        <div id="prodResults"></div>
       </div>
     </div>
   </div>
@@ -1106,6 +1133,96 @@ body { background: #d0d0d0; display: flex; justify-content: center; align-items:
     </div>
   </div>
 
+  <!-- ROUTINE CHECK OVERLAY -->
+  <div class="overlay" id="routineCheckOverlay">
+    <div class="sheet" style="max-height:92%;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">🌙 Luni's routine audit</div>
+        <button class="sheet-close" onclick="closeOverlay('routineCheckOverlay')">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div style="font-size:13px;color:#555;margin-bottom:14px;line-height:1.5;">Based on your skin type (combination-oily, hormonal acne) and 42 days of data:</div>
+
+        <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Morning</div>
+        <div class="insight-item">
+          <div class="ins-icon">✅</div>
+          <div><div class="ins-text">La Roche-Posay Effaclar — Keep</div><div class="ins-conf">Perfect fit. Zinc PCA + Niacinamide — targets sebum directly.</div></div>
+        </div>
+        <div class="insight-item">
+          <div class="ins-icon">⚠️</div>
+          <div><div class="ins-text">Paula's Choice BHA — Keep, limit to 3×/week</div><div class="ins-conf">Don't use same day as PM Retinol — see schedule below.</div></div>
+        </div>
+        <div class="insight-item">
+          <div class="ins-icon">⚠️</div>
+          <div><div class="ins-text">Neutrogena Hydro Boost — Consider swapping</div><div class="ins-conf">Contains fragrance — may be contributing to sensitivity. Try CeraVe Moisturising Lotion (fragrance-free).</div></div>
+        </div>
+        <div class="insight-item">
+          <div class="ins-icon">✅</div>
+          <div><div class="ins-text">Altruist SPF 50 — Keep</div><div class="ins-conf">Essential. No issues.</div></div>
+        </div>
+
+        <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 8px;">Evening</div>
+        <div class="insight-item">
+          <div class="ins-icon">✅</div>
+          <div><div class="ins-text">CeraVe Hydrating Cleanser — Keep</div><div class="ins-conf">Ceramide-rich, gentle. Great PM choice.</div></div>
+        </div>
+        <div class="insight-item">
+          <div class="ins-icon">⚠️</div>
+          <div><div class="ins-text">The Ordinary Retinol 0.5% — Keep, with care</div><div class="ins-conf">Only on BHA-free nights. Never alternate without a rest day.</div></div>
+        </div>
+
+        <div style="margin-top:14px;padding:12px;background:#fff7ed;border:1px solid #fb923c;border-radius:8px;">
+          <div style="font-size:12px;font-weight:800;color:#9a3412;margin-bottom:5px;">⚠️ Conflict fix — alternate schedule</div>
+          <div style="font-size:12px;color:#7c2d12;line-height:1.8;">BHA: Mon · Wed · Fri (morning)<br>Retinol: Tue · Thu · Sat (evening)<br>Sunday: skip both actives — let skin rest</div>
+        </div>
+
+        <div style="margin-top:10px;padding:10px 12px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;">
+          <div style="font-size:12px;font-weight:700;color:#166534;">1 product to consider replacing: Neutrogena Hydro Boost (fragrance)</div>
+        </div>
+
+        <div class="sheet-action-row">
+          <button class="sheet-btn primary" onclick="showToast('Schedule saved ✓');closeOverlay('routineCheckOverlay')">Save schedule</button>
+          <button class="sheet-btn" onclick="switchScreen('chat');closeOverlay('routineCheckOverlay')">Ask Luni</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERIOD LOG OVERLAY -->
+  <div class="overlay" id="periodLogOverlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">🌸 Log period</div>
+        <button class="sheet-close" onclick="closeOverlay('periodLogOverlay')">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:8px;">When did your period start?</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;">
+          <button class="period-date-btn sel" onclick="selectPeriodDate(this)">Today</button>
+          <button class="period-date-btn" onclick="selectPeriodDate(this)">Yesterday</button>
+          <button class="period-date-btn" onclick="selectPeriodDate(this)">2 days ago</button>
+          <button class="period-date-btn" onclick="selectPeriodDate(this)">Earlier…</button>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:8px;">Usual cycle length</div>
+        <div class="lc-stepper" style="margin-bottom:18px;justify-content:flex-start;">
+          <button onclick="adjustCycleLen(-1)">−</button>
+          <span id="cycleLen" style="min-width:60px;">28 days</span>
+          <button onclick="adjustCycleLen(1)">+</button>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:8px;">Flow today</div>
+        <div style="display:flex;gap:7px;margin-bottom:20px;">
+          <button class="period-date-btn" onclick="selectFlow(this)">Light</button>
+          <button class="period-date-btn sel" onclick="selectFlow(this)">Medium</button>
+          <button class="period-date-btn" onclick="selectFlow(this)">Heavy</button>
+        </div>
+        <button class="save-btn" onclick="showToast('Period logged ✓ — Luni updated your cycle');closeOverlay('periodLogOverlay')">Save →</button>
+        <div style="font-size:11px;color:#bbb;margin-top:10px;text-align:center;">Auto-sync with Flo, Clue & Natural Cycles coming in v2</div>
+      </div>
+    </div>
+  </div>
+
   <!-- ONBOARDING -->
   <div class="onboarding" id="onboarding">
     <div class="ob-top">
@@ -1127,7 +1244,7 @@ const flow = [
   { msg: "Hey! I'm Luni 👋 I connect your cycle, diet and lifestyle to help you understand your skin.\n\nWhat's your main skin frustration?", choices: ['Hormonal breakouts', 'Constant acne', 'No idea what triggers it', 'I want to understand my skin'] },
   { msg: "Got it. What's your skin type?", choices: ['Oily', 'Combination', 'Dry', 'Not sure'] },
   { msg: "Are you on hormonal contraception?", choices: ['Yes — the pill', 'Yes — other', 'No', 'Prefer not to say'] },
-  { msg: "I can pull data from your health apps so logging only takes seconds. Want to connect?", choices: ['Connect Apple Health', 'Connect Flo / Clue', 'Both please!', 'Maybe later'] },
+  { msg: "I can pull data from Apple Health so logging takes seconds.\n\nPeriod tracker sync (Flo, Clue, Natural Cycles) is coming in a future update — for now you can log your period manually in the app.", choices: ['Connect Apple Health', 'Log manually for now', 'Maybe later'] },
   { msg: "Perfect 🌙 I'll surface my first real insight within your next cycle. The more you use me, the sharper I get.", choices: ['Let\'s go →'] }
 ];
 let obStep = 0;
@@ -1358,9 +1475,32 @@ function confirmVoice() {
 // ── OVERLAYS ──
 function openOverlay(id) {
   document.getElementById(id).classList.add('open');
+  if (id === 'productSearchOverlay') {
+    activeFilters.clear();
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    const allBtn = document.getElementById('filterAll');
+    if (allBtn) allBtn.classList.add('active');
+    document.getElementById('prodSearchInput').value = '';
+    filterProducts('');
+  }
 }
 function closeOverlay(id) {
   document.getElementById(id).classList.remove('open');
+}
+
+// ── PERIOD LOG ──
+let cycleDays = 28;
+function selectPeriodDate(el) {
+  el.closest('div').querySelectorAll('.period-date-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function adjustCycleLen(dir) {
+  cycleDays = Math.max(21, Math.min(cycleDays + dir, 45));
+  document.getElementById('cycleLen').textContent = cycleDays + ' days';
+}
+function selectFlow(el) {
+  el.closest('div').querySelectorAll('.period-date-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
 }
 
 // ── LOG TABS ──
@@ -1418,30 +1558,99 @@ function switchFoodTab(tab) {
 
 // ── PRODUCT SEARCH ──
 const allProducts = [
-  { name:'La Roche-Posay Effaclar', brand:'Foaming Cleanser', icon:'🧴', tag:'✅ Match', tagClass:'tag-ok' },
-  { name:'The Ordinary Niacinamide 10%', brand:'Serum', icon:'🧪', tag:'✅ Match', tagClass:'tag-ok' },
-  { name:"Paula's Choice BHA 2%", brand:'Exfoliant Toner', icon:'💧', tag:'⚠️ Use with care', tagClass:'tag-warn' },
-  { name:'Cetaphil Gentle Cleanser', brand:'Hydrating Cleanser', icon:'🫧', tag:'✅ Match', tagClass:'tag-ok' },
-  { name:'Altruist SPF 50', brand:'Sunscreen', icon:'☀️', tag:'✅ Match', tagClass:'tag-ok' },
-  { name:'Azelaic Acid 10%', brand:"Treatment · Paula's Choice", icon:'🌿', tag:'✅ Match', tagClass:'tag-ok' },
-  { name:'CeraVe Hydrating Cleanser', brand:'Gentle Cleanser', icon:'🫧', tag:'✅ Match', tagClass:'tag-ok' },
-  { name:'The Ordinary Retinol 0.5%', brand:'Retinoid Treatment', icon:'🔬', tag:'⚠️ Use with care', tagClass:'tag-warn' },
-  { name:'Neutrogena Hydro Boost', brand:'Water Gel Moisturiser', icon:'💦', tag:'✅ Match', tagClass:'tag-ok' },
+  { name:'La Roche-Posay Effaclar', brand:'Foaming Cleanser', icon:'🧴', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients for your skin', keyIngr:'Zinc PCA, Niacinamide — reduces sebum', price:12, priceLabel:'~€12', where:['Amazon','LOOKFANTASTIC','Boots'], sample:true, category:[] },
+  { name:'The Ordinary Niacinamide 10%', brand:'Serum', icon:'🧪', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Niacinamide 10%, Zinc 1% — sebum + pore control', price:6, priceLabel:'~€6', where:['Amazon','LOOKFANTASTIC','Sephora'], sample:false, category:[] },
+  { name:"Paula's Choice BHA 2%", brand:'Exfoliant Toner', icon:'💧', tag:'⚠️ Use with care', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Alternate with Retinol — never same night', keyIngr:'Salicylic Acid 2% — unclogs pores', price:32, priceLabel:'~€32', where:["Paula's Choice",'Amazon','LOOKFANTASTIC'], sample:true, category:[] },
+  { name:'Cetaphil Gentle Cleanser', brand:'Hydrating Cleanser', icon:'🫧', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Gentle surfactants, no fragrance', price:9, priceLabel:'~€9', where:['Amazon','Boots','dm'], sample:false, category:[] },
+  { name:'Altruist SPF 50', brand:'Sunscreen', icon:'☀️', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients — fragrance-free', keyIngr:'UV filters, lightweight, non-comedogenic', price:3, priceLabel:'~€3', where:['Amazon','Boots'], sample:false, category:[] },
+  { name:"Azelaic Acid 10%", brand:"Treatment · Paula's Choice", icon:'🌿', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'Evidence-based for hormonal acne — safe to layer', keyIngr:'Azelaic Acid 10% — reduces inflammation', price:38, priceLabel:'~€38', where:["Paula's Choice",'Amazon'], sample:true, category:[] },
+  { name:'CeraVe Hydrating Cleanser', brand:'Gentle Cleanser', icon:'🫧', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Ceramides, Hyaluronic Acid', price:11, priceLabel:'~€11', where:['Amazon','Boots','LOOKFANTASTIC'], sample:false, category:[] },
+  { name:'The Ordinary Retinol 0.5%', brand:'Retinoid Treatment', icon:'🔬', tag:'⚠️ Use with care', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Don\'t use same night as BHA — barrier damage risk', keyIngr:'Retinol 0.5% — cell turnover', price:5, priceLabel:'~€5', where:['Amazon','LOOKFANTASTIC','Sephora'], sample:false, category:[] },
+  { name:'Neutrogena Hydro Boost', brand:'Water Gel Moisturiser', icon:'💦', tag:'⚠️ Check ingredients', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Contains fragrance — may irritate sensitive/acne-prone skin', keyIngr:'Hyaluronic Acid — hydration', price:15, priceLabel:'~€15', where:['Amazon','Boots','Superdrug'], sample:false, category:[] },
+  { name:'COSRX BHA Blackhead Power Liquid', brand:'Toner · COSRX', icon:'🍀', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients — gentle BHA formula', keyIngr:'Betaine Salicylate 4%, Niacinamide', price:22, priceLabel:'~€22', where:['YesStyle','Amazon','Beauty Bay'], sample:true, category:['korean'] },
+  { name:'Innisfree Green Tea Seed Serum', brand:'Serum · Innisfree', icon:'🍵', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients', keyIngr:'Green Tea Extract, Hyaluronic Acid', price:28, priceLabel:'~€28', where:['YesStyle','Beauty Bay'], sample:true, category:['korean'] },
+  { name:'Dr. Jart+ Cicapair Cream', brand:'Calming Moisturiser', icon:'🌱', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'No problematic ingredients — calms redness', keyIngr:'Centella Asiatica, Tiger Grass', price:35, priceLabel:'~€35', where:['Sephora','YesStyle','Amazon'], sample:true, category:['korean'] },
+  { name:'Klairs Supple Preparation Toner', brand:'Toner · Klairs', icon:'💧', tag:'✅ Great match', tagClass:'tag-ok', skinOk:true, skinNote:'Alcohol-free, fragrance-free — gentle', keyIngr:'Hyaluronic Acid, Beta-Glucan', price:19, priceLabel:'~€19', where:['YesStyle','Beauty Bay'], sample:false, category:['korean'] },
+  { name:'Weleda Skin Food Light', brand:'Moisturiser · Weleda', icon:'🌻', tag:'⚠️ May be too rich', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Can be comedogenic for oily/combo skin types', keyIngr:'Plant oils, natural extracts', price:14, priceLabel:'~€14', where:['Amazon','dm','Rossmann'], sample:false, category:['organic'] },
+  { name:'Pai Chamomile & Rosehip Serum', brand:'Serum · Pai', icon:'🌹', tag:'✅ Match', tagClass:'tag-ok', skinOk:true, skinNote:'Certified organic, fragrance-free', keyIngr:'Rosehip Oil, Chamomile — anti-inflammatory', price:40, priceLabel:'~€40', where:['Pai Skincare','Amazon','LOOKFANTASTIC'], sample:true, category:['organic','clean'] },
+  { name:'Trilogy Rosehip Oil', brand:'Face Oil · Trilogy', icon:'🌷', tag:'⚠️ Use carefully', tagClass:'tag-warn', skinOk:false, skinNote:'⚠️ Rosehip oil can trigger breakouts on hormonal acne', keyIngr:'Rosehip Seed Oil, Vitamin C', price:22, priceLabel:'~€22', where:['Amazon','LOOKFANTASTIC','Boots'], sample:false, category:['organic'] },
 ];
+
+let activeFilters = new Set();
+
+function toggleFilter(el, cat) {
+  if (cat === 'all') {
+    activeFilters.clear();
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  } else {
+    document.getElementById('filterAll').classList.remove('active');
+    el.classList.toggle('active');
+    if (activeFilters.has(cat)) activeFilters.delete(cat);
+    else activeFilters.add(cat);
+  }
+  filterProducts(document.getElementById('prodSearchInput').value);
+}
+
 function filterProducts(q) {
   const res = document.getElementById('prodResults');
-  const filtered = q.length < 1 ? allProducts : allProducts.filter(p =>
-    p.name.toLowerCase().includes(q.toLowerCase()) || p.brand.toLowerCase().includes(q.toLowerCase())
-  );
-  res.innerHTML = filtered.map(p =>
-    `<div class="prod-result" onclick="addProduct('${p.name}','${p.brand}','${p.icon}','','')">
-      <div class="prod-result-icon">${p.icon}</div>
-      <div class="prod-result-info"><div class="prod-result-name">${p.name}</div><div class="prod-result-brand">${p.brand}</div></div>
-      <span class="prod-result-tag ${p.tagClass}">${p.tag}</span>
-    </div>`
-  ).join('');
+  let filtered = allProducts;
+  if (q.length >= 1) {
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(q.toLowerCase()) || p.brand.toLowerCase().includes(q.toLowerCase())
+    );
+  }
+  if (activeFilters.size > 0) {
+    filtered = filtered.filter(p => {
+      for (const f of activeFilters) {
+        if (f === 'under15' && p.price > 15) return false;
+        if (f === 'under35' && p.price > 35) return false;
+        if (f === 'korean' && !p.category.includes('korean')) return false;
+        if (f === 'organic' && !p.category.includes('organic')) return false;
+        if (f === 'sample' && !p.sample) return false;
+      }
+      return true;
+    });
+  }
+  res.innerHTML = filtered.map((p, i) => {
+    const ingrBadge = p.skinOk
+      ? `<span class="ingr-ok">✓ Safe for your skin</span>`
+      : `<span class="ingr-bad">⚠️ Check ingredients</span>`;
+    const buyBtns = p.where.map(w => `<button class="buy-btn" onclick="event.stopPropagation();showToast('Opening ${w}…')">${w}</button>`).join('');
+    const sampleBtn = p.sample ? `<span class="sample-pill">🧪 Sample / travel size</span>` : '';
+    const safeName = p.name.replace(/'/g, "\\'");
+    return `<div class="prod-item">
+      <div class="prod-result expandable" onclick="toggleProd(this)">
+        <div class="prod-result-icon">${p.icon}</div>
+        <div class="prod-result-info">
+          <div class="prod-result-name">${p.name}</div>
+          <div class="prod-result-brand">${p.brand} · ${p.priceLabel}</div>
+          <div style="margin-top:3px;">${ingrBadge}</div>
+        </div>
+        <span class="prod-result-tag ${p.tagClass}" style="flex-shrink:0;">${p.tag}</span>
+      </div>
+      <div class="prod-detail">
+        <div style="font-size:11px;font-weight:700;color:#555;margin-bottom:3px;">Key ingredients</div>
+        <div style="font-size:11px;color:#333;margin-bottom:4px;">${p.keyIngr}</div>
+        <div style="font-size:11px;color:${p.skinOk ? '#065f46' : '#9a3412'};margin-bottom:8px;">${p.skinNote}</div>
+        <div style="font-size:11px;font-weight:700;color:#555;margin-bottom:4px;">Where to buy</div>
+        <div class="buy-row">${buyBtns}${sampleBtn}</div>
+        <button onclick="event.stopPropagation();addProduct('${safeName}','${p.brand}','${p.icon}','')" style="margin-top:10px;width:100%;padding:9px;border:none;border-radius:8px;background:#111;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">+ Add to my routine</button>
+      </div>
+    </div>`;
+  }).join('');
 }
-function addProduct(name, brand, icon, note, type) {
+
+function toggleProd(el) {
+  const item = el.parentElement;
+  const detail = item.querySelector('.prod-detail');
+  const isOpen = detail.classList.contains('open');
+  document.querySelectorAll('.prod-detail').forEach(d => d.classList.remove('open'));
+  document.querySelectorAll('.prod-result.expandable').forEach(r => r.classList.remove('open'));
+  if (!isOpen) { detail.classList.add('open'); el.classList.add('open'); }
+}
+
+function addProduct(name, brand, icon) {
   showToast(icon + ' ' + name + ' added to routine ✓');
   closeOverlay('productSearchOverlay');
 }
